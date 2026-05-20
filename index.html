@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>學術學習平台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 導航列 -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <div class="navbar-brand" onclick="showPage('home')">
+                <span class="brand-icon">◆</span>
+                <span class="brand-text">學術學習平台</span>
+            </div>
+            <div class="navbar-links">
+                <a class="navbar-link" onclick="showPage('home')">首頁</a>
+                <a class="navbar-link" onclick="showPage('chinese')">語文專區</a>
+                <a class="navbar-link" onclick="showPage('english')">英文專區</a>
+                <a class="navbar-link" onclick="showPage('math')">數學專區</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首頁 -->
+    <div id="page-home" class="page active">
+        <div class="home-hero">
+            <div class="home-hero-bg"></div>
+            <div class="hero-decor hero-decor-1"></div>
+            <div class="hero-decor hero-decor-2"></div>
+            <div class="hero-decor hero-decor-3"></div>
+            <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,80 1440,60 L1440,120 L0,120 Z" fill="var(--color-bg)"/>
+            </svg>
+            <div class="container">
+                <div class="home-hero-content">
+                    <div class="home-badge">◆ 學術 · 專業 · 嚴謹</div>
+                    <h1 class="home-title">學術學習平台</h1>
+                    <p class="home-subtitle">深耕學術領域，探索知識邊界</p>
+                    <blockquote class="home-quote">「學而不思則罔，思而不學則殆。」—— 孔子</blockquote>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-section">
+            <div class="container">
+                <div class="section-label">選擇學科</div>
+                <div class="subject-grid">
+                    <div class="subject-card subject-card-chinese" onclick="showPage('chinese')">
+                        <div class="card-pattern card-pattern-chinese"></div>
+                        <div class="card-color-bar card-bar-chinese"></div>
+                        <div class="card-icon-wrap card-icon-chinese"><span class="card-icon-text">文</span></div>
+                        <h3 class="card-title">語文專區</h3>
+                        <p class="card-desc">詞語卡片 · 成語卡片 · 文學常識 · 寫作素材 · 小測驗</p>
+                        <div class="card-tags"><span class="card-tag tag-warm">翻卡</span><span class="card-tag tag-warm">測驗</span></div>
+                        <span class="card-arrow">→</span>
+                    </div>
+                    <div class="subject-card subject-card-english" onclick="showPage('english')">
+                        <div class="card-pattern card-pattern-english"></div>
+                        <div class="card-color-bar card-bar-english"></div>
+                        <div class="card-icon-wrap card-icon-english"><span class="card-icon-text">En</span></div>
+                        <h3 class="card-title">英文專區</h3>
+                        <p class="card-desc">C2詞彙札記 · 文法疏解 · 每日箴言 · 學識考校</p>
+                        <div class="card-tags"><span class="card-tag tag-blue">C2詞彙</span><span class="card-tag tag-blue">語法</span></div>
+                        <span class="card-arrow">→</span>
+                    </div>
+                    <div class="subject-card subject-card-math" onclick="showPage('math')">
+                        <div class="card-pattern card-pattern-math"></div>
+                        <div class="card-color-bar card-bar-math"></div>
+                        <div class="card-icon-wrap card-icon-math"><span class="card-icon-text">∑</span></div>
+                        <h3 class="card-title">數學專區</h3>
+                        <p class="card-desc">公式卡片 · 例題解析 · 計算器 · 圖形公式 · 測驗</p>
+                        <div class="card-tags"><span class="card-tag tag-green">公式</span><span class="card-tag tag-green">難度分級</span></div>
+                        <span class="card-arrow">→</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-features">
+            <div class="container">
+                <div class="section-label">平台特色</div>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon-circle circle-warm">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 3h20v4H2z"/><path d="M12 10v6M9 13h6"/></svg>
+                        </div>
+                        <h4 class="feature-title">翻卡學習</h4>
+                        <p class="feature-desc">詞語、成語、公式均採用翻卡片互動模式，正反面呈現完整知識點</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon-circle circle-blue">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg>
+                        </div>
+                        <h4 class="feature-title">多題型測驗</h4>
+                        <p class="feature-desc">選擇、填空、連線、判斷多種題型，5題一組即時評分與解析</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon-circle circle-coral">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                        </div>
+                        <h4 class="feature-title">重點標記</h4>
+                        <p class="feature-desc">文學常識與語法要點以顏色高亮標記，便於記憶與複習</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon-circle circle-green">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-8 4 4 5-9"/></svg>
+                        </div>
+                        <h4 class="feature-title">難度分級</h4>
+                        <p class="feature-desc">數學測驗支援簡單、中等、困難三個難度等級</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-stats">
+            <div class="container">
+                <div class="stats-row">
+                    <div class="stat-item"><div class="stat-icon">📖</div><span class="stat-number">40</span><span class="stat-label">詞語卡片</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item"><div class="stat-icon">🏮</div><span class="stat-number">40</span><span class="stat-label">成語卡片</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item"><div class="stat-icon">📚</div><span class="stat-number">40</span><span class="stat-label">文學常識</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item"><div class="stat-icon">🔤</div><span class="stat-number">40</span><span class="stat-label">C2詞彙</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-footer-quote">
+            <div class="container">
+                <div class="footer-quote-decor">❝</div>
+                <p class="footer-quote-text">博學之，審問之，慎思之，明辨之，篤行之。</p>
+                <p class="footer-quote-source">——《禮記 · 中庸》</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 語文專區 -->
+    <div id="page-chinese" class="page chinese-classical">
+        <div class="chinese-banner">
+            <div class="chinese-banner-pattern"></div>
+            <div class="chinese-banner-clouds">
+                <div class="cn-cloud cn-cloud-1">☁</div>
+                <div class="cn-cloud cn-cloud-2">☁</div>
+                <div class="cn-cloud cn-cloud-3">☁</div>
+            </div>
+            <div class="chinese-banner-symbols">
+                <div class="cn-symbol cn-symbol-1">詩</div>
+                <div class="cn-symbol cn-symbol-2">詞</div>
+                <div class="cn-symbol cn-symbol-3">賦</div>
+            </div>
+            <div class="container">
+                <div class="chinese-banner-content">
+                    <div class="chinese-banner-seal">文</div>
+                    <h2 class="chinese-banner-title">語文專區</h2>
+                    <p class="chinese-banner-sub">博觀而約取，厚積而薄發</p>
+                    <div class="chinese-banner-divider">☰ ☷ ☱ ☲ ☳ ☴ ☵ ☶ ☷ ☰</div>
+                </div>
+            </div>
+            <svg class="chinese-banner-wave" viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <path d="M0,40 C240,70 480,10 720,40 C960,70 1200,10 1440,40 L1440,80 L0,80 Z" fill="#F7F2E7"/>
+            </svg>
+        </div>
+
+        <div class="container">
+            <div class="tab-nav chinese-tab-nav" id="chinese-tabs">
+                <button class="tab-button chinese-tab active" data-tab="words">詞語卡片</button>
+                <button class="tab-button chinese-tab" data-tab="idioms">成語卡片</button>
+                <button class="tab-button chinese-tab" data-tab="literature">文學常識</button>
+                <button class="tab-button chinese-tab" data-tab="writing">寫作素材</button>
+                <button class="tab-button chinese-tab" data-tab="ctest">小測驗</button>
+            </div>
+
+            <!-- 詞語卡片 -->
+            <div class="content-section active" id="chinese-words">
+                <div class="flashcard-center">
+                    <div class="fc fc-word" id="word-flashcard" onclick="flipCard('word-flashcard')">
+                        <div class="fc-inner">
+                            <div class="fc-front">
+                                <div class="fc-front-deco"></div>
+                                <p class="fc-char" id="word-text"></p>
+                                <p class="fc-pinyin" id="word-pinyin"></p>
+                                <button class="fc-speak-btn" onclick="speakWord(event)">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+                                    朗讀
+                                </button>
+                                <p class="fc-hint">點擊翻轉查看釋義</p>
+                            </div>
+                            <div class="fc-back">
+                                <div class="fc-back-deco"></div>
+                                <span class="fc-back-label">釋 義</span>
+                                <div class="fc-meaning-box" id="word-meaning"></div>
+                                <p class="fc-hint">點擊翻回正面</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fc-controls">
+                    <button class="btn btn-chinese-outline" onclick="prevWordCard()">← 上一個</button>
+                    <span class="fc-counter" id="word-counter">1 / 40</span>
+                    <button class="btn btn-chinese-outline" onclick="nextWordCard()">下一個 →</button>
+                </div>
+            </div>
+
+            <!-- 成語卡片 -->
+            <div class="content-section" id="chinese-idioms">
+                <div class="flashcard-center">
+                    <div class="fc fc-idiom" id="idiom-flashcard" onclick="flipCard('idiom-flashcard')">
+                        <div class="fc-inner">
+                            <div class="fc-front">
+                                <div class="fc-front-deco"></div>
+                                <p class="fc-char fc-char-sm" id="idiom-text"></p>
+                                <p class="fc-pinyin" id="idiom-pinyin"></p>
+                                <button class="fc-speak-btn" onclick="speakIdiom(event)">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+                                    朗讀
+                                </button>
+                                <p class="fc-hint">點擊翻轉查看釋義</p>
+                            </div>
+                            <div class="fc-back">
+                                <div class="fc-back-deco"></div>
+                                <span class="fc-back-label">釋 義</span>
+                                <div class="fc-meaning-box" id="idiom-meaning"></div>
+                                <p class="fc-hint">點擊翻回正面</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fc-controls">
+                    <button class="btn btn-chinese-outline" onclick="prevIdiomCard()">← 上一個</button>
+                    <span class="fc-counter" id="idiom-counter">1 / 40</span>
+                    <button class="btn btn-chinese-outline" onclick="nextIdiomCard()">下一個 →</button>
+                </div>
+            </div>
+
+            <!-- 文學常識 -->
+            <div class="content-section" id="chinese-literature">
+                <div class="flashcard-center">
+                    <div class="fc fc-lit" id="lit-flashcard" onclick="flipCard('lit-flashcard')">
+                        <div class="fc-inner">
+                            <div class="fc-front">
+                                <div class="fc-front-deco"></div>
+                                <span class="fc-num" id="lit-num">NO.01</span>
+                                <div class="fc-lit-icon">📚</div>
+                                <p class="fc-char fc-char-title" id="lit-title"></p>
+                                <p class="fc-hint">點擊翻轉查看詳解</p>
+                            </div>
+                            <div class="fc-back">
+                                <div class="fc-back-deco"></div>
+                                <span class="fc-back-label">詳 解</span>
+                                <div class="fc-meaning-box fc-meaning-lit" id="lit-content"></div>
+                                <p class="fc-hint">點擊翻回正面</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fc-controls">
+                    <button class="btn btn-chinese-outline" onclick="prevLitCard()">← 上一個</button>
+                    <span class="fc-counter" id="lit-counter">1 / 40</span>
+                    <button class="btn btn-chinese-outline" onclick="nextLitCard()">下一個 →</button>
+                </div>
+                <div class="lit-nav-dots" id="lit-nav-dots"></div>
+            </div>
+
+            <!-- 寫作素材 -->
+            <div class="content-section" id="chinese-writing">
+                <div class="item-list chinese-item-list" id="writing-list"></div>
+            </div>
+
+            <!-- 小測驗 -->
+            <div class="content-section" id="chinese-ctest">
+                <div class="test-controls">
+                    <button class="btn btn-chinese-primary" onclick="startChineseTest()">開始測驗</button>
+                </div>
+                <div class="test-area" id="chinese-test-area"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 英文專區 -->
+    <div id="page-english" class="page english-antiquity">
+        <div class="english-banner">
+            <div class="english-banner-pattern"></div>
+            <div class="english-banner-ornaments">
+                <div class="en-ornament en-ornament-1">☙</div>
+                <div class="en-ornament en-ornament-2">⚜</div>
+                <div class="en-ornament en-ornament-3">❧</div>
+                <div class="en-ornament en-ornament-4">❦</div>
+            </div>
+            <div class="container">
+                <div class="english-banner-content">
+                    <div class="english-banner-emblem">ⅤⅮⅯ</div>
+                    <h2 class="english-banner-title">English Antiquity</h2>
+                    <div class="english-banner-filigree">❦ ❧ ❦ ❧ ❦</div>
+                    <p class="english-banner-sub">"The only true wisdom is in knowing you know nothing."</p>
+                    <p class="english-banner-author">— Socrates</p>
+                    <div class="english-banner-divider">✦ ✦ ✦</div>
+                </div>
+            </div>
+            <svg class="english-banner-wave" viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <path d="M0,40 C240,70 480,10 720,40 C960,70 1200,10 1440,40 L1440,80 L0,80 Z" fill="#3B2F2F"/>
+            </svg>
+        </div>
+
+        <div class="english-page-frame">
+        <div class="container">
+            <div class="tab-nav english-tab-nav" id="english-tabs">
+                <button class="tab-button english-tab active" data-tab="vocab">C2 Vocabulary</button>
+                <button class="tab-button english-tab" data-tab="grammar">Grammar</button>
+                <button class="tab-button english-tab" data-tab="daily">Daily Quote</button>
+                <button class="tab-button english-tab" data-tab="etest">Quiz</button>
+            </div>
+
+            <!-- C2 單字卡片 -->
+            <div class="content-section active" id="english-vocab">
+                <div class="flashcard-center">
+                    <div class="fc fc-en" id="vocab-flashcard" onclick="flipCard('vocab-flashcard')">
+                        <div class="fc-inner">
+                            <div class="fc-front">
+                                <div class="fc-en-ornament-top">❦ ❧ ❦</div>
+                                <p class="fc-en-word" id="vocab-word"></p>
+                                <p class="fc-en-phonetic" id="vocab-phonetic"></p>
+                                <p class="fc-hint">Turn the page to reveal</p>
+                            </div>
+                            <div class="fc-back">
+                                <div class="fc-en-ornament-top">❦ ❧ ❦</div>
+                                <span class="fc-back-label fc-back-label-en">DEFINITION</span>
+                                <div class="fc-meaning-box" id="vocab-meaning"></div>
+                                <p class="fc-hint">Turn back the page</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fc-controls">
+                    <button class="btn btn-en-outline" onclick="prevVocabCard()">‹ Prev</button>
+                    <span class="fc-counter" id="vocab-counter">1 / 40</span>
+                    <button class="btn btn-en-outline" onclick="nextVocabCard()">Next ›</button>
+                </div>
+            </div>
+
+            <!-- 語法講解 -->
+            <div class="content-section" id="english-grammar">
+                <div class="english-section-header">
+                    <span class="english-section-ornament-left">❧</span>
+                    <span class="english-section-title">A Treatise on Grammar</span>
+                    <span class="english-section-ornament-right">❧</span>
+                </div>
+                <div class="item-list english-item-list" id="grammar-list"></div>
+            </div>
+
+            <!-- 每日一句 -->
+            <div class="content-section" id="english-daily">
+                <div class="daily-sentence-card">
+                    <div class="daily-quote-ornament">❝</div>
+                    <blockquote class="daily-quote" id="daily-quote"></blockquote>
+                    <p class="daily-translation" id="daily-translation"></p>
+                    <div class="daily-quote-ornament-bottom">❞</div>
+                </div>
+                <div class="test-controls">
+                    <button class="btn btn-en-outline" onclick="refreshDailySentence()">Refresh ❧</button>
+                </div>
+            </div>
+
+            <!-- 整合測驗 -->
+            <div class="content-section" id="english-etest">
+                <div class="english-section-header">
+                    <span class="english-section-ornament-left">❧</span>
+                    <span class="english-section-title">An Examination of Proficiency</span>
+                    <span class="english-section-ornament-right">❧</span>
+                </div>
+                <div class="test-controls">
+                    <button class="btn btn-en-primary" onclick="startEnglishTest()">Begin Examination</button>
+                </div>
+                <div class="test-area" id="english-test-area"></div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <!-- 數學專區 -->
+    <div id="page-math" class="page math-theme">
+        <div class="math-banner">
+            <div class="math-banner-grid"></div>
+            <div class="math-banner-shapes">
+                <div class="math-shape math-shape-1">△</div>
+                <div class="math-shape math-shape-2">○</div>
+                <div class="math-shape math-shape-3">□</div>
+                <div class="math-shape math-shape-4">∫</div>
+            </div>
+            <div class="container">
+                <div class="math-banner-content">
+                    <div class="math-banner-icon">∑</div>
+                    <h2 class="math-banner-title">數學專區</h2>
+                    <p class="math-banner-sub">萬物皆數，邏輯之美</p>
+                </div>
+            </div>
+            <svg class="math-banner-wave" viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <path d="M0,40 C240,70 480,10 720,40 C960,70 1200,10 1440,40 L1440,80 L0,80 Z" fill="#F7FAF7"/>
+            </svg>
+        </div>
+
+        <div class="container">
+            <div class="tab-nav math-tab-nav" id="math-tabs">
+                <button class="tab-button math-tab active" data-tab="formulas">公式卡片</button>
+                <button class="tab-button math-tab" data-tab="plotter">函數繪圖</button>
+                <button class="tab-button math-tab" data-tab="converter">單位換算</button>
+                <button class="tab-button math-tab" data-tab="calculator">計算器</button>
+                <button class="tab-button math-tab" data-tab="examples">例題解析</button>
+                <button class="tab-button math-tab" data-tab="geometry">圖形公式</button>
+                <button class="tab-button math-tab" data-tab="mtest">測驗</button>
+                <button class="tab-button math-tab" data-tab="interactive">互動解題</button>
+                <button class="tab-button math-tab" data-tab="dashboard">個人儀表板</button>
+                <button class="tab-button math-tab" data-tab="resources">資源工具</button>
+            </div>
+
+            <!-- 公式卡片 -->
+            <div class="content-section active" id="math-formulas">
+                <div class="formula-cat-bar" id="formula-categories"></div>
+                <div class="flashcard-center">
+                    <div class="fc fc-math" id="formula-flashcard" onclick="flipCard('formula-flashcard')">
+                        <div class="fc-inner">
+                            <div class="fc-front">
+                                <span class="fc-math-cat" id="formula-category"></span>
+                                <p class="fc-math-name" id="formula-name"></p>
+                                <p class="fc-hint">點擊翻轉查看公式與說明</p>
+                            </div>
+                            <div class="fc-back">
+                                <span class="fc-back-label fc-back-label-en">FORMULA</span>
+                                <p class="fc-math-formula" id="formula-formula"></p>
+                                <p class="fc-math-note" id="formula-note"></p>
+                                <p class="fc-hint">點擊翻回正面</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="fc-controls">
+                    <button class="btn btn-math-outline" onclick="prevFormulaCard()">← 上一個</button>
+                    <span class="fc-counter" id="formula-counter">1 / 45</span>
+                    <button class="btn btn-math-outline" onclick="nextFormulaCard()">下一個 →</button>
+                </div>
+            </div>
+
+            <!-- 函數繪圖 -->
+            <div class="content-section" id="math-plotter">
+                <div class="plotter-container">
+                    <div class="plotter-toolbar">
+                        <div class="plotter-funcs" id="plotter-funcs">
+                            <button class="plotter-func-btn active" style="border-color:#2C5282;color:#2C5282" onclick="togglePlotterFunc(0)">sin(x)</button>
+                            <button class="plotter-func-btn" onclick="togglePlotterFunc(1)">cos(x)</button>
+                            <button class="plotter-func-btn" onclick="togglePlotterFunc(2)">tan(x)</button>
+                            <button class="plotter-func-btn" onclick="togglePlotterFunc(3)">x²</button>
+                            <button class="plotter-func-btn" onclick="togglePlotterFunc(4)">x³</button>
+                            <button class="plotter-func-btn" onclick="togglePlotterFunc(5)">1/x</button>
+                            <button class="plotter-func-btn" onclick="togglePlotterFunc(6)">eˣ</button>
+                            <button class="plotter-func-btn" onclick="togglePlotterFunc(7)">ln(x)</button>
+                            <button class="plotter-func-btn" onclick="togglePlotterFunc(8)">√x</button>
+                            <button class="plotter-func-btn" onclick="togglePlotterFunc(9)">|x|</button>
+                        </div>
+                        <div class="plotter-actions">
+                            <button class="btn btn-math-outline btn-sm" onclick="plotterZoom(1.3)">＋ 放大</button>
+                            <button class="btn btn-math-outline btn-sm" onclick="plotterZoom(0.7)">－ 縮小</button>
+                            <button class="btn btn-math-outline btn-sm" onclick="plotterReset()">↺ 重置</button>
+                        </div>
+                    </div>
+                    <div class="plotter-canvas-wrap">
+                        <canvas id="plotter-canvas"></canvas>
+                    </div>
+                    <p class="plotter-tip">滑鼠拖拽平移 · 滾輪縮放 · 觸屏拖拽</p>
+                </div>
+            </div>
+
+            <!-- 單位換算 -->
+            <div class="content-section" id="math-converter">
+                <div class="converter-card">
+                    <div class="unit-cat-bar">
+                        <button class="unit-cat-btn active" data-cat="length" onclick="switchUnitCategory('length')">長度</button>
+                        <button class="unit-cat-btn" data-cat="area" onclick="switchUnitCategory('area')">面積</button>
+                        <button class="unit-cat-btn" data-cat="volume" onclick="switchUnitCategory('volume')">體積</button>
+                        <button class="unit-cat-btn" data-cat="weight" onclick="switchUnitCategory('weight')">重量</button>
+                        <button class="unit-cat-btn" data-cat="temperature" onclick="switchUnitCategory('temperature')">溫度</button>
+                    </div>
+                    <div class="converter-body">
+                        <div class="converter-row">
+                            <input type="number" class="converter-input" id="unit-input" value="1" oninput="convertUnit()">
+                            <select class="converter-select" id="unit-from" onchange="convertUnit()"></select>
+                        </div>
+                        <div class="converter-mid">
+                            <button class="converter-swap" onclick="swapUnits()">⇅</button>
+                        </div>
+                        <div class="converter-row">
+                            <div class="converter-result" id="unit-result">—</div>
+                            <select class="converter-select" id="unit-to" onchange="convertUnit()"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 計算器 -->
+            <div class="content-section" id="math-calculator">
+                <div class="calculator">
+                    <div class="calc-display">
+                        <input type="text" class="calc-input" id="calc-display" readonly>
+                    </div>
+                    <div class="calc-buttons">
+                        <button class="calc-btn" onclick="calcInput('7')">7</button>
+                        <button class="calc-btn" onclick="calcInput('8')">8</button>
+                        <button class="calc-btn" onclick="calcInput('9')">9</button>
+                        <button class="calc-btn calc-op" onclick="calcInput('/')">÷</button>
+                        <button class="calc-btn" onclick="calcInput('4')">4</button>
+                        <button class="calc-btn" onclick="calcInput('5')">5</button>
+                        <button class="calc-btn" onclick="calcInput('6')">6</button>
+                        <button class="calc-btn calc-op" onclick="calcInput('*')">×</button>
+                        <button class="calc-btn" onclick="calcInput('1')">1</button>
+                        <button class="calc-btn" onclick="calcInput('2')">2</button>
+                        <button class="calc-btn" onclick="calcInput('3')">3</button>
+                        <button class="calc-btn calc-op" onclick="calcInput('-')">−</button>
+                        <button class="calc-btn" onclick="calcInput('0')">0</button>
+                        <button class="calc-btn" onclick="calcInput('.')">.</button>
+                        <button class="calc-btn calc-eq" onclick="calcEquals()">=</button>
+                        <button class="calc-btn calc-op" onclick="calcInput('+')">+</button>
+                        <button class="calc-btn calc-clear" onclick="calcClear()">C</button>
+                        <button class="calc-btn calc-back" onclick="calcBackspace()">⌫</button>
+                        <button class="calc-btn" onclick="calcInput('(')">(</button>
+                        <button class="calc-btn" onclick="calcInput(')')">)</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 例題解析 -->
+            <div class="content-section" id="math-examples">
+                <div class="item-list math-item-list" id="example-list"></div>
+            </div>
+
+            <!-- 圖形公式 -->
+            <div class="content-section" id="math-geometry">
+                <div class="item-list math-item-list" id="geometry-list"></div>
+            </div>
+
+            <!-- 測驗 -->
+            <div class="content-section" id="math-mtest">
+                <div class="test-controls">
+                    <div class="difficulty-select">
+                        <label class="difficulty-label">難度：</label>
+                        <select class="select-input" id="math-difficulty">
+                            <option value="easy">簡單</option>
+                            <option value="medium" selected>中等</option>
+                            <option value="hard">困難</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-math-primary" onclick="startMathTest()">開始測驗</button>
+                </div>
+                <div class="test-area" id="math-test-area"></div>
+            </div>
+
+            <!-- 互動解題 -->
+            <div class="content-section" id="math-interactive">
+                <div class="interactive-header">
+                    <div class="interactive-filters">
+                        <select class="select-input math-interactive-select" id="ip-category" onchange="filterInteractive()">
+                            <option value="all">全部類別</option>
+                            <option value="代數">代數</option>
+                            <option value="數列">數列</option>
+                            <option value="三角">三角</option>
+                            <option value="導數">導數</option>
+                            <option value="積分">積分</option>
+                            <option value="解析幾何">解析幾何</option>
+                            <option value="概率">概率</option>
+                        </select>
+                        <select class="select-input math-interactive-select" id="ip-difficulty" onchange="filterInteractive()">
+                            <option value="all">全部難度</option>
+                            <option value="簡單">簡單</option>
+                            <option value="中等">中等</option>
+                            <option value="困難">困難</option>
+                        </select>
+                        <button class="btn btn-math-outline btn-sm" onclick="showFavoritesOnly()">★ 收藏夾</button>
+                        <button class="btn btn-math-outline btn-sm" onclick="loadNextInteractive()">下一題 →</button>
+                    </div>
+                    <div class="interactive-timer" id="ip-timer">
+                        <span class="timer-display" id="timer-display">00:00</span>
+                        <button class="btn btn-math-outline btn-sm" id="timer-toggle" onclick="toggleTimer()">▶ 開始</button>
+                        <button class="btn btn-math-outline btn-sm" onclick="resetTimer()">↺ 重置</button>
+                    </div>
+                </div>
+                <div class="interactive-card" id="interactive-card">
+                    <!-- 題目區域由 JS 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 個人儀表板 -->
+            <div class="content-section" id="math-dashboard">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card dashboard-radar-card">
+                        <h3 class="dashboard-card-title">◈ 學習弱點分析</h3>
+                        <canvas id="radar-canvas" width="400" height="400"></canvas>
+                        <p class="dashboard-hint">根據答題記錄自動生成，正確率越低離中心越遠</p>
+                    </div>
+                    <div class="dashboard-card dashboard-progress-card">
+                        <h3 class="dashboard-card-title">◈ 學習進度</h3>
+                        <div class="progress-list" id="progress-list"></div>
+                    </div>
+                    <div class="dashboard-card dashboard-error-card">
+                        <h3 class="dashboard-card-title">◈ 自動錯題本</h3>
+                        <div class="error-filter-bar">
+                            <button class="error-tag-btn active" data-tag="all" onclick="filterErrors('all')">全部</button>
+                        </div>
+                        <div class="error-list" id="error-list">
+                            <p class="error-empty">尚無錯題記錄，完成測驗後自動收集</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 資源工具 -->
+            <div class="content-section" id="math-resources">
+                <div class="resource-tabs">
+                    <button class="resource-tab-btn active" data-rtab="cheatsheet" onclick="switchResourceTab('cheatsheet')">公式懶人包</button>
+                    <button class="resource-tab-btn" data-rtab="search" onclick="switchResourceTab('search')">公式查詢庫</button>
+                    <button class="resource-tab-btn" data-rtab="examples" onclick="switchResourceTab('examples')">例題示範</button>
+                </div>
+                <!-- 公式懶人包 -->
+                <div class="resource-content active" id="resource-cheatsheet">
+                    <div class="cheatsheet-grid" id="cheatsheet-grid"></div>
+                </div>
+                <!-- 公式查詢庫 -->
+                <div class="resource-content" id="resource-search">
+                    <div class="formula-search-bar">
+                        <input type="text" class="formula-search-input" id="formula-search-input" placeholder="搜尋公式名稱或內容..." oninput="searchFormula()">
+                    </div>
+                    <div class="formula-search-results" id="formula-search-results"></div>
+                </div>
+                <!-- 例題示範 -->
+                <div class="resource-content" id="resource-examples">
+                    <div class="example-filter-bar" id="example-filter-bar"></div>
+                    <div class="example-cards" id="example-cards"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">學術學習平台 · 知識探索無止境</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
